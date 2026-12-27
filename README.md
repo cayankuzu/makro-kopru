@@ -30,7 +30,7 @@ Telefon her yeniden başladığında 2. adım bir kez gerekir: motor, Android'in
 | Küçük (OTA) | 2.1.0 → 2.1.1 | Motor üç saatte bir bakar, arka planda indirir, müzik durunca sormadan kurar. Uygulamadan kapatılabilir. |
 | Büyük | 2.1.3 → 2.2.0 | Bildirim gelir; uygulamadaki düğmeyle kurulur. |
 
-**Güncellemeleri kontrol et** düğmesi ikisini de hemen kurar. İndirilen dosyanın SHA-256 özeti denetlenir, farklı anahtarla imzalanmış bir dosyayı Android kurmaz. Yeni motor 25 saniyede hazır olmazsa önceki sürüm geri açılır.
+**Güncellemeleri kontrol et** düğmesi ikisini de hemen kurar. İndirilen dosyanın SHA-256 özeti denetlenir, farklı anahtarla imzalanmış bir dosyayı Android kurmaz. Yeni motor çökerse ya da 25 saniyede hazır olmazsa önceki motor geri açılır.
 
 ## Sınırlar
 

@@ -51,22 +51,24 @@ final class Ota {
             PackageManager pm = ctx.getPackageManager(); PackageInfo p = pm.getPackageArchiveInfo(NEW.getPath(), 0);
             if (p == null || !PKG.equals(p.packageName) || p.getLongVersionCode() <= pm.getPackageInfo(PKG, 0).getLongVersionCode()) throw new IOException("dosya bu uygulamanın yeni sürümü değil");
             Files.copy(Paths.get(path), Paths.get(OLD), StandardCopyOption.REPLACE_EXISTING);
-            boolean open = byUser || !Motor.sh("dumpsys activity activities | grep 'topResumedActivity=.*" + PKG + "/'").isEmpty(); // ekranda açıksa kapanıp kalmasın
+            // uygulama hangi ekranda açıksa güncellenince orada yeniden açılsın
+            String at = Motor.sh("dumpsys activity activities 2>/dev/null | awk '/^Display #/{d=$2} /topResumedActivity=.*" + PKG + "\\//{print d}' | head -1 | tr -dc 0-9");
             String r = Motor.sh("pm install -r " + NEW); // imzası farklı olanı Android reddeder
             if (!r.contains("Success")) throw new IOException(r);
-            if (open) Motor.sh("am start --display 0 -n " + PKG + "/.MainActivity");
+            if (byUser || !at.isEmpty()) Motor.sh("sleep 1; am start --display " + (at.isEmpty() ? "0" : at) + " -n " + PKG + "/.MainActivity");
         } catch (Exception e) { if (byUser) Files.write(ERROR.toPath(), String.valueOf(e.getMessage()).getBytes()); throw e; }
         finally { NEW.delete(); }
     }
 
     private static String installedPath() throws Exception { return Motor.sh("pm path " + PKG + " | head -1 | cut -d: -f2"); }
 
-    /** Uygulama güncellendi: motoru yeni dosyadan başlat. 25 sn içinde hazır olmazsa önceki sürümle devam et. */
+    /** Uygulama güncellendi: motoru yeni dosyadan başlat. Çökerse ya da 25 sn içinde hazır olmazsa önceki sürümle devam et. */
     private static void restart() throws Exception {
         String p = ""; for (int i = 0; i < 20 && !new File(p).isFile(); i++) { SystemClock.sleep(500); p = installedPath(); }
         if (!new File(p).isFile()) { Motor.trace("uygulama kaldırılmış, motor kapanıyor"); System.exit(0); }
-        String log = TMP + "makro_kopru.log", go = " app_process / --nice-name=makro_motor tr.kopru.makro.Motor >" + log + " 2>&1 </dev/null &";
-        Motor.sh("setsid nohup sh -c 'sleep 1; CLASSPATH=" + p + go + " sleep 25; grep -q \"Motor hazır\" " + log + " || { kill $!; sleep 1; CLASSPATH=" + OLD + go + " }' >/dev/null 2>&1 </dev/null &");
+        String log = TMP + "makro_kopru.log", go = " app_process / --nice-name=makro_motor tr.kopru.makro.Motor >" + log + " 2>&1 </dev/null &", ok = "grep -q \"Motor hazır\" " + log;
+        Motor.sh("setsid nohup sh -c 'sleep 1; CLASSPATH=" + p + go + " i=0; while [ $i -lt 25 ] && ! " + ok + " && kill -0 $!; do sleep 1; i=$((i+1)); done; "
+                + ok + " || { kill $!; sleep 1; CLASSPATH=" + OLD + go + " }' >/dev/null 2>&1 </dev/null &");
         System.exit(0);
     }
 }
