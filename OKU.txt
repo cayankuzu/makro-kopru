@@ -1,0 +1,12 @@
+﻿MAKRO KÖPRÜ - KURULUM
+
+1. Telefonda Geliştirici seçenekleri'ni aç: Ayarlar > Telefon hakkında > Yazılım bilgileri > "Yapım numarası"na 7 kez dokun.
+2. Ayarlar > Geliştirici seçenekleri > "USB hata ayıklama"yı aç.
+3. Telefonu kabloyla bilgisayara bağla ve Baslat.bat dosyasına çift tıkla. Telefonda izin sorarsa onayla.
+4. "Tamam" yazınca kabloyu çıkarabilirsin. YT Music'te bir şarkı aç, makro'da da çalsın.
+
+Telefonu yeniden başlatırsan 3. adımı bir kez daha yap.
+Güncellemeler uygulamanın içinden gelir; bu dosyaları yeniden indirmen gerekmez.
+
+Bilgisayarda Google'ın platform-tools paketi yoksa Baslat.bat indirme sayfasını açar.
+Site: https://makro-kopru.vercel.app

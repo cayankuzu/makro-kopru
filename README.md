@@ -1,0 +1,64 @@
+# Makro Köprü
+
+YouTube Music'te ne dinlersen makromusic'te de arka planda o çalar. Sen müziği YT Music'ten dinlemeye devam edersin, makromusic aynı şarkıyla eşleşme arar.
+
+- **Site:** https://makro-kopru.vercel.app
+- **İndir:** [MakroKopru-Kurulum.zip](https://github.com/cayankuzu/makro-kopru/releases/latest/download/MakroKopru-Kurulum.zip) (uygulama + başlatıcı) · [yalnızca APK](https://github.com/cayankuzu/makro-kopru/releases/latest/download/MakroKopru.apk)
+- **Gereken:** Android 13 ve üstü bir Samsung telefon, YouTube Music, makromusic ve ilk kurulum için bir Windows bilgisayar. Yalnızca Galaxy Z Flip7 FE'de (Android 17) denendi.
+
+> Bağımsız bir projedir; makromusic, YouTube ve Samsung ile bağlantısı yoktur. Uygulamaları değiştirmez, makromusic'i senin yerine kullanır. Kullanım koşullarına uygunluğu ve hesabınla ilgili sonuçlar senin sorumluluğundadır.
+
+## Ne yapar
+
+- Şarkı değişince, durunca, devam edince ya da başa alınınca makromusic de aynısını yapar.
+- makromusic görünmez bir ekranda çalışır; kullandığın uygulamayı bölmez, telefonun ekranı kapalıyken de sürer.
+- makromusic'in sesi ayrı ayarlanır (sessiz dahil), YT Music'in sesi etkilenmez.
+- Bildirim panelindeki kartta makromusic'te çalan şarkı ve eşleşme durumu görünür.
+
+## Kurulum
+
+1. Telefonda **Geliştirici seçenekleri > USB hata ayıklama**'yı aç.
+2. Zip dosyasını çıkar, telefonu kabloyla bağla, `Baslat.bat` dosyasına çift tıkla.
+3. "Tamam" yazınca kabloyu çıkar ve YT Music'te bir şarkı aç.
+
+Telefon her yeniden başladığında 2. adım bir kez gerekir: motor, Android'in yalnızca `adb` ile verdiği yetkiyle çalışır.
+
+## Güncelleme
+
+| | Örnek | Nasıl gelir |
+| --- | --- | --- |
+| Küçük (OTA) | 2.1.0 → 2.1.1 | Motor üç saatte bir bakar, arka planda indirir, müzik durunca sormadan kurar. Uygulamadan kapatılabilir. |
+| Büyük | 2.1.3 → 2.2.0 | Bildirim gelir; uygulamadaki düğmeyle kurulur. |
+
+**Güncellemeleri kontrol et** düğmesi ikisini de hemen kurar. İndirilen dosyanın SHA-256 özeti denetlenir, farklı anahtarla imzalanmış bir dosyayı Android kurmaz. Yeni motor 25 saniyede hazır olmazsa önceki sürüm geri açılır.
+
+## Sınırlar
+
+- makromusic'te ileri/geri sarma yok; yalnızca başa alma yansır.
+- makromusic'in çalamadığı şarkılar çalmaz; kartta yazar.
+- makromusic ekranda açıkken eşitleme bekler, çıkınca sürer.
+- makromusic sürekli açık kaldığı için pil tüketimi belirgin artar.
+
+## Gizlilik
+
+Sunucu, hesap, reklam ya da takip yok. İnternet yalnızca GitHub'dan yeni sürüm denetlemek ve indirmek için kullanılır. Köprü, çalan şarkının bilgisini makromusic dışında hiçbir yere göndermez.
+
+## Nasıl çalışır
+
+- `Motor.java`: `adb` kabuğu yetkisiyle çalışan arka plan motoru. YT Music'in medya oturumunu okur, makromusic'i sanal ekranda erişilebilirlik arayüzüyle kullanır.
+- `Track.java`: iki uygulamadaki şarkı adlarını eşleştirir.
+- `MainActivity.java`, `Kart.java`: uygulama ekranı ve bildirim kartı.
+- `Guncelle.java`, `Ota.java`: sürüm denetimi, indirme, sessiz kurulum ve geri dönüş.
+- `web/`: tanıtım sitesi.
+
+## Geliştirme
+
+Git Bash, JDK 17, Python ve Android SDK (platform 36, build-tools 36.1.0) yeterli; Gradle yok.
+
+```bash
+bash build.sh                              # MakroKopru.apk
+bash yayinla.sh kucuk "Ne değişti"         # 2.1.0 -> 2.1.1, telefonlara kendiliğinden gider
+bash yayinla.sh buyuk "Ne değişti"         # 2.1.3 -> 2.2.0, düğmeyle kurulur
+```
+
+Lisans: [MIT](LICENSE)
