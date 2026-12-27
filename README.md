@@ -38,6 +38,7 @@ Telefon her yeniden başladığında 2. adım bir kez gerekir: motor, Android'in
 - makromusic'in çalamadığı şarkılar çalmaz; kartta yazar.
 - makromusic'i sen açtıysan eşitleme yalnızca ana sayfasındayken yapılır ve 6–8 saniye sürer, çünkü şarkı önceden hazırlanamaz; sohbette ya da bir profildeyken bekler, ana sayfaya dönünce sürer.
 - makromusic'in durdur düğmesi şarkıyı kapatıyor. 20 saniyeden uzun duraklamadan sonra şarkı makromusic'te baştan başlar.
+- Android 13'te makromusic arama yaparken açık klavyen kapanabilir; bunu önleyen ekran ayarı Android 14 ile geldi.
 - makromusic sürekli açık kaldığı için pil tüketimi belirgin artar.
 
 ## Gizlilik

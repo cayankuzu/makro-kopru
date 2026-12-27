@@ -131,7 +131,8 @@ public final class Motor {
         File ask = new File(DIR, "goruntu.iste");
         r.setOnImageAvailableListener(x -> { try (Image i = x.acquireLatestImage()) { if (i != null && ask.exists()) { ask.delete(); savePng(i); } } catch (Exception ignored) { } }, new Handler(ht.getLooper()));
         // herkese açık, sunum, yalnız kendi içeriği, dokunma, kapanınca içindekini de kapat (makro kullanıcının önüne fırlamasın), güvenilir, ayrı grup, hep kilitsiz, dokunma sesi yok, kendi odağı
-        int flags = 1 | 2 | 8 | 1 << 6 | 1 << 8 | 1 << 10 | 1 << 11 | 1 << 12 | 1 << 13 | 1 << 14;
+        // 1 << 16: öndeki ekran sayılmasın. Yoksa makro arama kutusuna yazarken Android klavyeyi kullanıcının uygulamasından koparıyor.
+        int flags = 1 | 2 | 8 | 1 << 6 | 1 << 8 | 1 << 10 | 1 << 11 | 1 << 12 | 1 << 13 | 1 << 14 | 1 << 16;
         VirtualDisplay d = service(DisplayManager.class).createVirtualDisplay(
                 new VirtualDisplayConfig.Builder("makro-kopru", W, H, DPI).setFlags(flags).setSurface(r.getSurface()).setRequestedRefreshRate(30f).build());
         int id = d.getDisplay().getDisplayId(); keep = new Object[]{r, d};
