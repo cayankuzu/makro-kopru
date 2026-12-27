@@ -197,14 +197,17 @@ final class Makro {
     }
     private static void songs(Sayfa s, int d) throws Exception { Oge x = s.label("sarkilar"); if (x != null && now() - tabAt > 1500) { click(x, d); tabAt = now(); } }
 
+    /** Hazırlanmış kart ekranda mı? Gizli ekran yeni uyandıysa sayfa birkaç yüz ms eksik okunur, o kadar beklenir. */
+    static Kart waiting(int d, Track t, long patience) {
+        for (long t0 = now(); ; nap(20)) { Sayfa s = page(d); Kart k = s == null || s.yer != Yer.ARAMA ? null : s.card(t); if (k != null || now() - t0 >= patience) return k; }
+    }
     /** Son aramanın yanıtı kesin mi? Değilse "yok" sayılmaz. */
     static boolean sure; static String bestQuery;
     /**
      * Şarkının kartını bulur, ekranda bekletir. Kart hep şarkının adı ve sanatçısıyla karşılaştırılır.
      */
-    static Kart find(int d, Track t, Collection<String> queries) throws Exception {
-        sure = false; Sayfa s = page(d);
-        Kart k = s == null || s.yer != Yer.ARAMA ? null : s.card(t);
+    static Kart find(int d, Track t, Collection<String> queries, boolean ready) throws Exception {
+        sure = false; Sayfa s = null; Kart k = waiting(d, t, ready ? 700 : 0);
         if (k != null) { bestQuery = null; return k; } // zaten ekranda
         for (String q : queries) {
             String want = Track.norm(q), last = ""; long calm = now(); boolean answered = false, again = false;

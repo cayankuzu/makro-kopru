@@ -22,7 +22,7 @@
     }, sn * 1000);
   };
   const isler = {
-    sonra() { a.no = (a.no + 1) % sarkilar.length; a.t = 0; a.calar = true; yaz(a); yansit(2, "Aynı şarkı açılıyor"); },
+    sonra() { a.no = (a.no + 1) % sarkilar.length; a.t = 0; a.calar = true; yaz(a); yansit(3, "Aynı şarkı açılıyor"); },
     bas() { a.t = 0; a.calar = true; yansit(5, "Baştan başlatılıyor"); },
     cal() { a.calar = !a.calar; yansit(0.2, a.calar ? "Devam ediyor" : "Duruyor"); },
   };

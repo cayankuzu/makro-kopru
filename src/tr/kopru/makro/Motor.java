@@ -241,7 +241,7 @@ public final class Motor {
             if (s.yer != Makro.Yer.ANA && !s.info() && !(ours && s.yer == Makro.Yer.ARAMA)) { if (hal != Hal.MESGUL) trace("   makro kullanıcıda: " + s.yer); hal = Hal.MESGUL; return 600; } // sohbeti, profili bölme; ana sayfaya dönünce eşitlenir
         }
         hal = Hal.ACILIYOR; ours = true; if (d == 0) { if (triesRound != r) { triesRound = r; tries = 0; } tries++; }
-        Makro.Kart k = Makro.find(d, t, memory.queries(t));
+        Makro.Kart k = Makro.find(d, t, memory.queries(t), waiting);
         if (k == null && Makro.sure) { memory.absent(t); none(t, r, d); return 0; }
         if (k == null) { hal = Hal.YANITSIZ; if (retries++ == 0) log("… yanıt gelmedi, yeniden aranacak: " + t); return Math.min(30_000, 1500L * retries); }
         trace("   bulundu, YT'den " + (now() - Yt.since) + " ms sonra, " + (now() - o0) + " ms'de"); memory.found(t, Makro.bestQuery); tap(k, t, r, d, waiting ? "hazırdı" : "arandı"); return 0;
@@ -329,14 +329,14 @@ public final class Motor {
     private static boolean onHomeRead() { Makro.Sayfa s = Makro.page(0); if (s == null || s.yer != Makro.Yer.ANA) return false; readMatch(s); return true; }
 
     private static void prepare(Track n) throws Exception {
-        ours = true; long t0 = now(); Makro.Kart k = Makro.find(hidden, n, memory.queries(n));
+        ours = true; long t0 = now(); Makro.Kart k = Makro.find(hidden, n, memory.queries(n), false);
         if (k != null) { ready = n; memory.found(n, Makro.bestQuery); trace("   hazır: " + n + "  " + (now() - t0) + " ms"); }
         else if (Makro.sure) { memory.absent(n); trace("   sıradaki makro'da yok: " + n); }
         else prepareAt = now() + 10_000;
     }
     /** YT şarkıyı bitirirken makro'da sıradakine öyle bir anda dokun ki ikisi birlikte başlasın. */
     private static long early(Track n, int d) throws Exception {
-        Makro.Sayfa s = Makro.page(d); Makro.Kart k = s == null || s.yer != Makro.Yer.ARAMA ? null : s.card(n); int r = Yt.round;
+        Makro.Kart k = Makro.waiting(d, n, 500); int r = Yt.round;
         if (k == null) { ready = null; return 0; }
         long lag = lag(); while (Yt.left() > lag) Makro.nap(Math.max(5, Math.min(40, Yt.left() - lag)));
         if (Yt.left() < -2500) return 300; // YT henüz geçmedi: bekle
