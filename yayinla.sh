@@ -22,7 +22,8 @@ json.dump({"kod": a * 10000 + b * 100 + c, "surum": v, "not": os.environ["NOT"],
 with zipfile.ZipFile("build/yayin/MakroKopru-Kurulum.zip", "w", zipfile.ZIP_DEFLATED) as z:
     for f in ("MakroKopru.apk", "Baslat.bat", "OKU.txt"): z.write(f, "MakroKopru/" + f)
 PY
-git diff --quiet SURUM || git commit -qm "Sürüm $V" SURUM
+sed -i "s|<span id=\"surum\">[^<]*|<span id=\"surum\">Sürüm $V|" web/index.html # site numarayı GitHub'dan okur; bu, ulaşamazsa görünen
+git diff --quiet || git commit -qam "Sürüm $V"
 trap - ERR
 git tag "v$V"; git push -q origin HEAD "v$V"
 gh release create "v$V" build/yayin/* --title "Makro Köprü $V" --notes "$NOT" --latest

@@ -56,7 +56,7 @@ public final class MainActivity extends Activity {
         state.setText(!alive ? "Motor kapalı" : !on ? "Köprü kapalı" : song ? k[3] : "Hazır"); state.setTextColor(getColor(alive ? R.color.vurgu : R.color.soluk));
         title.setText(song ? cut > 0 ? t.substring(0, cut) : t : !alive ? "Bir kez başlatman gerekiyor" : on ? "Şarkı bekleniyor" : "Şarkılar aktarılmıyor");
         artist.setText(cut > 0 ? t.substring(cut + 3) : ""); artist.setVisibility(cut > 0 ? View.VISIBLE : View.GONE);
-        detail.setText(!alive ? "Telefonu bilgisayara bağla ve Baslat.bat dosyasına çift tıkla. Telefon her yeniden başladığında bir kez gerekir."
+        detail.setText(!alive ? "Telefonu bilgisayara bağla ve Baslat.bat dosyasına çift tıkla. Telefon her yeniden başladığında bir kez gerekir. Dosya: makro-kopru.vercel.app"
                 : song ? k[2] : on ? "YT Music'te bir şarkı aç, makro'da da çalsın." : "Açınca YT Music'te çalan şarkı makro'da da çalar.");
         log.setText(alive && d.length > 2 ? d[2] : "");
         File c = new File(dir, "kapak.png"); long stamp = song ? c.lastModified() : 0;
