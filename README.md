@@ -36,7 +36,8 @@ Telefon her yeniden başladığında 2. adım bir kez gerekir: motor, Android'in
 
 - makromusic'te ileri/geri sarma yok; yalnızca başa alma yansır.
 - makromusic'in çalamadığı şarkılar çalmaz; kartta yazar.
-- makromusic ekranda açıkken eşitleme bekler, çıkınca sürer.
+- makromusic'i sen açtıysan eşitleme yalnızca ana sayfasındayken yapılır ve 6–8 saniye sürer, çünkü şarkı önceden hazırlanamaz; sohbette ya da bir profildeyken bekler, ana sayfaya dönünce sürer.
+- makromusic'in durdur düğmesi şarkıyı kapatıyor. 20 saniyeden uzun duraklamadan sonra şarkı makromusic'te baştan başlar.
 - makromusic sürekli açık kaldığı için pil tüketimi belirgin artar.
 
 ## Gizlilik
@@ -45,7 +46,10 @@ Sunucu, hesap, reklam ya da takip yok. İnternet yalnızca GitHub'dan yeni sür�
 
 ## Nasıl çalışır
 
-- `Motor.java`: `adb` kabuğu yetkisiyle çalışan arka plan motoru. YT Music'in medya oturumunu okur, makromusic'i sanal ekranda erişilebilirlik arayüzüyle kullanır.
+- `Motor.java`: `adb` kabuğu yetkisiyle çalışan arka plan motoru. İki uygulamayı sürekli karşılaştırır, farkı kapatır; sıradaki şarkıyı önceden hazırlayıp geçişte yalnızca dokunur. makromusic sanal bir ekranda durur, iş yokken o ekran uyutulur.
+- `Yt.java`: YT Music'te çalan ve sıradaki şarkıyı izler; ona komut göndermez.
+- `Makro.java`: makromusic'in ekranını okur ve kullanır (ara, çal, durdur).
+- `Hafiza.java`: hangi şarkının hangi aramayla bulunduğunu, hangisinin makromusic'te olmadığını hatırlar. Yalnızca telefonda durur.
 - `Track.java`: iki uygulamadaki şarkı adlarını eşleştirir.
 - `MainActivity.java`, `Kart.java`: uygulama ekranı ve bildirim kartı.
 - `Guncelle.java`, `Ota.java`: sürüm denetimi, indirme, sessiz kurulum ve geri dönüş.
@@ -57,6 +61,7 @@ Git Bash, JDK 17, Python ve Android SDK (platform 36, build-tools 36.1.0) yeterl
 
 ```bash
 bash build.sh                              # MakroKopru.apk
+bash test.sh                               # şarkı eşleştirme denemeleri
 bash yayinla.sh kucuk "Ne değişti"         # 2.1.0 -> 2.1.1, telefonlara kendiliğinden gider
 bash yayinla.sh buyuk "Ne değişti"         # 2.1.3 -> 2.2.0, düğmeyle kurulur
 ```

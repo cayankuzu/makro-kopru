@@ -13,7 +13,7 @@
   };
   const cizgi = (o) => { o.kart.querySelector("[data-cizgi]").style.transform = `scaleX(${o.t / sarkilar[o.no][2]})`; };
   const yansit = (sn, ne) => {
-    clearTimeout(bekleyen); sureYazi.textContent = `${sn.toLocaleString("tr")} sn`;
+    clearTimeout(bekleyen); sureYazi.textContent = sn < 0.5 ? "anında" : `${sn.toLocaleString("tr")} sn`;
     akis.classList.remove("git"); akis.getBoundingClientRect(); akis.style.setProperty("--sure", `${sn}s`); akis.classList.add("git");
     makro.classList.add("bekle"); hal.textContent = ne;
     bekleyen = setTimeout(() => {
@@ -22,9 +22,9 @@
     }, sn * 1000);
   };
   const isler = {
-    sonra() { a.no = (a.no + 1) % sarkilar.length; a.t = 0; a.calar = true; yaz(a); yansit(1.4, "Aynı şarkı açılıyor"); },
-    bas() { a.t = 0; a.calar = true; yansit(1.6, "Baştan başlatılıyor"); },
-    cal() { a.calar = !a.calar; a.calar ? yansit(2.4, "Devam ettiriliyor") : yansit(1, "Durduruluyor"); },
+    sonra() { a.no = (a.no + 1) % sarkilar.length; a.t = 0; a.calar = true; yaz(a); yansit(2, "Aynı şarkı açılıyor"); },
+    bas() { a.t = 0; a.calar = true; yansit(5, "Baştan başlatılıyor"); },
+    cal() { a.calar = !a.calar; yansit(0.2, a.calar ? "Devam ediyor" : "Duruyor"); },
   };
   kok.addEventListener("click", (e) => {
     const d = e.target.closest("[data-is]"); if (!d) return; isler[d.dataset.is](); cizgi(a);
