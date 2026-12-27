@@ -1,0 +1,10 @@
+build
+*.apk
+src
+res
+stubs
+*.sh
+*.bat
+OKU.txt
+SURUM
+AndroidManifest.xml

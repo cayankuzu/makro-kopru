@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Makro Köprü: YouTube Music'te ne çalarsa makromusic'te de o çalar</title>
+  <meta name="description" content="YouTube Music'te açtığın şarkıyı makromusic'te arka planda çalan ücretsiz Android uygulaması. Sen dinlerken makromusic aynı şarkıyla eşleşme arar.">
+  <meta name="theme-color" content="#0a0e11">
+  <link rel="canonical" href="https://makro-kopru.vercel.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Makro Köprü">
+  <meta property="og:title" content="Makro Köprü: sen dinle, makro eşleşme arasın">
+  <meta property="og:description" content="YouTube Music'te ne çalarsa makromusic'te de arka planda o çalar.">
+  <meta property="og:url" content="https://makro-kopru.vercel.app/">
+  <meta property="og:image" content="https://makro-kopru.vercel.app/assets/og.png">
+  <meta property="og:locale" content="tr_TR">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/simge.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/simge-180.png">
+  <link rel="preload" href="assets/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="stil.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <a class="atla" href="#ana">İçeriğe geç</a>
+
+  <header class="ust">
+    <div class="sar">
+      <a class="marka" href="#ana"><img src="assets/simge.svg" alt="" width="34" height="34">Makro Köprü</a>
+      <nav aria-label="Sayfa içi">
+        <a href="#yansiyanlar">Neler yansır</a>
+        <a href="#kurulum">Kurulum</a>
+        <a href="#surumler">Sürümler</a>
+        <a href="#sorular">Sorular</a>
+      </nav>
+      <a class="dugme kucuk" href="https://github.com/cayankuzu/makro-kopru/releases/latest/download/MakroKopru-Kurulum.zip">İndir</a>
+    </div>
+  </header>
+
+  <main id="ana">
+    <section class="giris sar">
+      <div class="soz">
+        <h1>Sen dinle, makro eşleşme arasın.</h1>
+        <p class="ilk">YouTube Music'te hangi şarkı çalıyorsa makromusic'te de arka planda o çalar. Şarkıyı değiştirirsin, o da değiştirir. Durdurursun, o da durur.</p>
+        <div class="eylem">
+          <a class="dugme" href="https://github.com/cayankuzu/makro-kopru/releases/latest/download/MakroKopru-Kurulum.zip">Ücretsiz indir</a>
+          <a class="dugme bos" href="#kurulum">Nasıl kurulur?</a>
+        </div>
+        <p class="kunye"><span id="surum">Sürüm 2.1.1</span> · Android 13 ve üstü Samsung telefonlar</p>
+      </div>
+
+      <div class="deneme" id="deneme" role="group" aria-label="Köprü örneği">
+        <article class="calar sen">
+          <h2>YouTube Music <span>senin dinlediğin</span></h2>
+          <div class="parca">
+            <img data-kapak src="assets/kapak-1.webp" alt="" width="84" height="84">
+            <div><p class="ad" data-ad>Gece Vapuru</p><p class="kim" data-kim>Yakamoz Kulübü</p></div>
+          </div>
+          <div class="cizgi"><i data-cizgi></i></div>
+          <div class="tuslar">
+            <button type="button" data-is="bas" aria-label="Başa al"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.4v14H6zM19 5v14L9.5 12z"/></svg></button>
+            <button type="button" data-is="cal" class="buyuk" aria-label="Durdur"><svg viewBox="0 0 24 24" aria-hidden="true"><path data-simge d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></button>
+            <button type="button" data-is="sonra" aria-label="Sonraki şarkı"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.6 5H18v14h-2.4zM5 5l9.5 7L5 19z"/></svg></button>
+          </div>
+        </article>
+
+        <div class="kopru" aria-hidden="true">
+          <svg viewBox="0 0 320 64"><path d="M24 2 C24 62 296 2 296 62" pathLength="100"/><path class="akis" d="M24 2 C24 62 296 2 296 62" pathLength="100"/></svg>
+          <span data-sure>1,4 sn</span>
+        </div>
+
+        <article class="calar makro">
+          <h2>makromusic <span>arka planda</span></h2>
+          <div class="parca">
+            <img data-kapak src="assets/kapak-1.webp" alt="" width="84" height="84">
+            <div><p class="ad" data-ad>Gece Vapuru</p><p class="kim" data-kim>Yakamoz Kulübü</p></div>
+          </div>
+          <div class="cizgi"><i data-cizgi></i></div>
+          <p class="hal" data-hal aria-live="polite">Çalıyor, eşleşme aranıyor</p>
+        </article>
+        <p class="not">Düğmelere bas, köprüyü dene. Şarkılar uydurma, süreler gerçek telefonda ölçüldü.</p>
+      </div>
+    </section>
+
+    <section class="sar iki" id="yansiyanlar">
+      <div>
+        <h2>YT Music'te ne yaparsan makro'da da o olur</h2>
+        <p>makromusic görünmez bir ekranda çalışır. Önüne pencere açılmaz, bir şey yazıldığını görmezsin; telefonun ekranı kapalıyken de sürer.</p>
+        <p>Köprü bir sonraki şarkıyı önceden hazırlar. Şarkıyı açar açmaz değiştirirsen hazırlık yetişmez, geçiş 6–10 saniyeyi bulabilir.</p>
+      </div>
+      <table>
+        <caption>Galaxy Z Flip7 FE'de ölçülen süreler</caption>
+        <tbody>
+          <tr><th scope="row">Sonraki şarkı</th><td>1,4 sn</td></tr>
+          <tr><th scope="row">Durdurma</th><td>1 sn</td></tr>
+          <tr><th scope="row">Devam ettirme</th><td>2,4 sn</td></tr>
+          <tr><th scope="row">Şarkıyı başa alma</th><td>1,6 sn</td></tr>
+          <tr class="yok"><th scope="row">İleri ya da geri sarma</th><td>Yansımaz, makro'da sarma yok</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="sar iki ters">
+      <div>
+        <h2>Tek ekran, az ayar</h2>
+        <dl>
+          <dt>Ayrı ses</dt>
+          <dd>makro'nun sesini kendi kaydırıcısından ayarlarsın. Sıfıra çekince sessiz çalar, YT Music'in sesi değişmez.</dd>
+          <dt>Bildirim kartı</dt>
+          <dd>makro'da çalan şarkı ve eşleşme durumu bildirim panelinde durur. Dokununca makro açılır.</dd>
+          <dt>Tek anahtar</dt>
+          <dd>Eşleşme aramadığında köprüyü kapatırsın, makro durur, müziğin sürer.</dd>
+        </dl>
+      </div>
+      <img class="ekran" src="assets/ekran.webp" alt="Makro Köprü ekranı: çalan şarkı, köprü anahtarı, makro sesi ve sürüm" width="720" height="1380" loading="lazy">
+    </section>
+
+    <section class="sar" id="kurulum">
+      <h2>Kurulum</h2>
+      <p class="genis">İlk seferde bir Windows bilgisayar ve USB kablosu gerekir. Köprünün çalışması için gereken yetkiyi Android yalnızca bu yolla verir.</p>
+      <ol class="adim">
+        <li><h3>USB hata ayıklamayı aç</h3><p>Ayarlar › Telefon hakkında › Yazılım bilgileri'nde <b>Yapım numarası</b>'na 7 kez dokun. Sonra Ayarlar › Geliştirici seçenekleri'nden <b>USB hata ayıklama</b>'yı aç.</p></li>
+        <li><h3>Baslat.bat'a çift tıkla</h3><p>İndirdiğin zip dosyasını çıkar, telefonu kabloyla bağla, <b>Baslat.bat</b> dosyasını aç. Telefonun sorduğu izni onayla; uygulama kurulur ve başlar.</p></li>
+        <li><h3>Kabloyu çıkar, şarkı aç</h3><p>YouTube Music'te bir şarkı çal. Birkaç saniye içinde makro'da da başlar.</p></li>
+      </ol>
+      <p class="genis soluk">Telefonu yeniden başlatırsan 2. adımı bir kez tekrarlarsın. Bilgisayarında Google'ın platform-tools paketi yoksa Baslat.bat indirme sayfasını açar.</p>
+    </section>
+
+    <section class="sar iki" id="surumler">
+      <div>
+        <h2>Güncelleme uygulamanın içinde</h2>
+        <p>Siteye dönmen gerekmez. <b>Güncellemeleri kontrol et</b> düğmesi yeni sürümü bulur, indirir ve kurar.</p>
+        <p>2.1.0'dan 2.1.1'e geçmek gibi küçük değişiklikler müzik durunca kendiliğinden kurulur. İstemezsen kapatırsın. Büyük sürümlerde bildirim gelir, kararı sen verirsin.</p>
+        <h3 class="gecmis">Sürüm geçmişi</h3>
+        <ol class="surum" id="gecmis">
+          <li><p><b>2.1.1</b> <time datetime="2026-12-27">27 Aralık 2026</time></p><p>Güncellemeden sonra uygulama kaldığı ekranda yeniden açılır. Sorunlu bir güncellemeden hemen geri dönülür.</p></li>
+          <li><p><b>2.1.0</b> <time datetime="2026-12-27">27 Aralık 2026</time></p><p>Uygulama içinden güncelleme, kendiliğinden gelen küçük güncellemeler, yeni ekran.</p></li>
+        </ol>
+        <p><a class="bag" href="https://github.com/cayankuzu/makro-kopru/releases">Bütün sürümler GitHub'da</a></p>
+      </div>
+      <img class="ekran" src="assets/ekran-guncelleme.webp" alt="Yeni sürüm bulununca çıkan “2.1.1 sürümünü indir ve kur” düğmesi" width="720" height="1380" loading="lazy">
+    </section>
+
+    <section class="sar dar" id="sorular">
+      <h2>Sorular</h2>
+      <details><summary>Hangi telefonlarda çalışır?</summary><p>Android 13 ve üstü Samsung telefonlar için yazıldı, çünkü iki uygulamanın sesini Samsung'un kendi ses ayarıyla ayırır. Şimdiye kadar yalnızca Galaxy Z Flip7 FE'de (Android 17) denendi. iPhone'da çalışmaz.</p></details>
+      <details><summary>makromusic hesabıma bir şey olur mu?</summary><p>Köprü makromusic'i değiştirmez ve şifreni görmez; uygulamayı senin yerine kullanır. makromusic'in buna onay verdiği bir açıklama yok, bu yüzden hesabınla ilgili risk sana aittir.</p></details>
+      <details><summary>Bazı şarkılar neden çalmıyor?</summary><p>makromusic'te kaydı olmayan ya da çalınamayan şarkılar var. Böyle bir şarkıda kartta “makro'da çalınamıyor” yazar, sıradaki şarkıda köprü devam eder.</p></details>
+      <details><summary>Pili çok harcar mı?</summary><p>Evet, belirgin harcar; makromusic sürekli açık kalır. Eşleşme aramadığında köprüyü uygulamadan kapat.</p></details>
+      <details><summary>Hangi bilgilerimi topluyor?</summary><p>Hiçbirini. Sunucu, hesap, reklam ya da takip yok. Uygulama internete yalnızca GitHub'daki yeni sürüme bakmak ve onu indirmek için çıkar. Bu site de sürüm bilgisini GitHub'dan okur.</p></details>
+      <details><summary>Güncellemeler güvenli mi?</summary><p>Her dosyanın özeti denetlenir, başka bir anahtarla imzalanmış dosyayı Android kurmaz. Yeni sürümün motoru açılmazsa köprü önceki motorla devam eder. Kodun tamamı <a class="bag" href="https://github.com/cayankuzu/makro-kopru">GitHub'da açık</a>.</p></details>
+      <details><summary>Nasıl kaldırırım?</summary><p>Makro Köprü'yü öbür uygulamalar gibi kaldır. Arka plandaki motor da kendiliğinden kapanır.</p></details>
+    </section>
+
+    <section class="sar son">
+      <h2>Şarkını aç, gerisi köprüde.</h2>
+      <a class="dugme" href="https://github.com/cayankuzu/makro-kopru/releases/latest/download/MakroKopru-Kurulum.zip">Ücretsiz indir</a>
+    </section>
+  </main>
+
+  <footer class="sar alt">
+    <p>Makro Köprü bağımsız bir projedir. makromusic, YouTube ve Samsung ile bağlantısı yoktur; adlar sahiplerine aittir.</p>
+    <p><a href="https://github.com/cayankuzu/makro-kopru">Kaynak kod</a> <a href="https://github.com/cayankuzu/makro-kopru/issues">Sorun bildir</a> <a href="https://fikkis.vercel.app/#proje-makro-kopru">fikkis</a></p>
+  </footer>
+</body>
+</html>
