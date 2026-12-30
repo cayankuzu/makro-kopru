@@ -110,7 +110,9 @@
           <dt>Bildirim kartı</dt>
           <dd>makro'da çalan şarkı ve eşleşme durumu bildirim panelinde durur. Dokununca makro açılır.</dd>
           <dt>Tek anahtar</dt>
-          <dd>Eşleşme aramadığında köprüyü kapatırsın, makro durur, müziğin sürer.</dd>
+          <dd>Eşleşme aramadığında köprüyü kapatırsın, makro durur, müziğin sürer. Aynı anahtarı hızlı ayarlara da ekleyebilirsin.</dd>
+          <dt>Yeniden eşitle</dt>
+          <dd>makro geride kaldıysa tek dokunuşla o şarkıyı baştan açar.</dd>
         </dl>
       </div>
       <img class="ekran" src="assets/ekran.webp" alt="Makro Köprü ekranı: çalan şarkı, köprü anahtarı, makro sesi ve sürüm" width="720" height="1380" loading="lazy">
@@ -130,7 +132,7 @@
     <section class="sar iki" id="surumler">
       <div>
         <h2>Güncelleme uygulamanın içinde</h2>
-        <p>Siteye dönmen gerekmez. <b>Güncellemeleri kontrol et</b> düğmesi yeni sürümü bulur, indirir ve kurar.</p>
+        <p>Siteye dönmen gerekmez. Yeni sürüm çıkınca uygulamanın en üstünde bir kart belirir, <b>İndir ve kur</b> düğmesi gerisini halleder.</p>
         <p>2.1.0'dan 2.1.1'e geçmek gibi küçük değişiklikler müzik durunca kendiliğinden kurulur. İstemezsen kapatırsın. Büyük sürümlerde bildirim gelir, kararı sen verirsin.</p>
         <h3 class="gecmis">Sürüm geçmişi</h3>
         <ol class="surum" id="gecmis">
@@ -147,7 +149,7 @@
       <details><summary>Hangi telefonlarda çalışır?</summary><p>Android 13 ve üstü Samsung telefonlar için yazıldı, çünkü iki uygulamanın sesini Samsung'un kendi ses ayarıyla ayırır. Şimdiye kadar yalnızca Galaxy Z Flip7 FE'de (Android 17) denendi. iPhone'da çalışmaz.</p></details>
       <details><summary>makromusic hesabıma bir şey olur mu?</summary><p>Köprü makromusic'i değiştirmez ve şifreni görmez; uygulamayı senin yerine kullanır. makromusic'in buna onay verdiği bir açıklama yok, bu yüzden hesabınla ilgili risk sana aittir.</p></details>
       <details><summary>Bazı şarkılar neden çalmıyor?</summary><p>makromusic'te kaydı olmayan ya da çalınamayan şarkılar var. Böyle bir şarkıda kartta “makro'da çalınamıyor” yazar, sıradaki şarkıda köprü devam eder.</p></details>
-      <details><summary>Pili çok harcar mı?</summary><p>Evet, belirgin harcar; makromusic sürekli açık kalır. Eşleşme aramadığında köprüyü uygulamadan kapat.</p></details>
+      <details><summary>Pili çok harcar mı?</summary><p>Pil tüketimi artar, çünkü makromusic şarkıyı gerçekten çalar. Köprünün kendi payı küçüktür. Pil %15'e inince ya da telefon çok ısınınca makro kendiliğinden dinlenir. Daha az harcasın istersen <b>Ekran kapalıyken dinlen</b> ayarını aç; o sürede eşleşme aranmaz.</p></details>
       <details><summary>Hangi bilgilerimi topluyor?</summary><p>Hiçbirini. Sunucu, hesap, reklam ya da takip yok. Uygulama internete yalnızca GitHub'daki yeni sürüme bakmak ve onu indirmek için çıkar. Bu site de sürüm bilgisini GitHub'dan okur.</p></details>
       <details><summary>Güncellemeler güvenli mi?</summary><p>Her dosyanın özeti denetlenir, başka bir anahtarla imzalanmış dosyayı Android kurmaz. Yeni sürümün motoru açılmazsa köprü önceki motorla devam eder. Kodun tamamı <a class="bag" href="https://github.com/cayankuzu/makro-kopru">GitHub'da açık</a>.</p></details>
       <details><summary>Nasıl kaldırırım?</summary><p>Makro Köprü'yü öbür uygulamalar gibi kaldır. Arka plandaki motor da kendiliğinden kapanır.</p></details>

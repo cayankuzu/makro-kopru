@@ -26,6 +26,7 @@ public final class Kart extends BroadcastReceiver {
     @Override public void onReceive(Context c, Intent in) {
         NotificationManager nm = c.getSystemService(NotificationManager.class);
         if (in.hasExtra("yeni")) { update(c, nm, in.getStringExtra("yeni")); return; }
+        nm.cancel(Acilis.ID); // motor çalışıyor
         try {
             File dir = c.getExternalFilesDir(null);
             String[] d = new String(Files.readAllBytes(new File(dir, "kart.txt").toPath())).split("\n", -1);
@@ -37,7 +38,7 @@ public final class Kart extends BroadcastReceiver {
                     .setContentTitle(d[1]).setContentText(d[2]).setOnlyAlertOnce(true).setOngoing(true).setShowWhen(false)
                     .setCategory(Notification.CATEGORY_STATUS).setTimeoutAfter(150_000);
             b.setStyle(new Notification.DecoratedCustomViewStyle()).setCustomContentView(view(c, "kart", d, pos, dur)).setCustomBigContentView(view(c, "kart_genis", d, pos, dur));
-            File art = new File(dir, "kapak.png"); Bitmap k = art.exists() ? BitmapFactory.decodeFile(art.getPath()) : null; if (k != null) b.setLargeIcon(k);
+            File art = new File(dir, "kapak.png"); BitmapFactory.Options half = new BitmapFactory.Options(); half.inSampleSize = 2; Bitmap k = art.exists() ? BitmapFactory.decodeFile(art.getPath(), half) : null; if (k != null) b.setLargeIcon(k);
             Intent i = c.getPackageManager().getLaunchIntentForPackage("com.makro_music.app");
             if (i != null) b.setContentIntent(PendingIntent.getActivity(c, 0, i, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT));
             nm.notify(1, b.build());

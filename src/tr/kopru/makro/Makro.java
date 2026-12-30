@@ -7,7 +7,8 @@ import android.media.*;
 import android.os.*;
 import android.util.SparseArray;
 import android.view.accessibility.*;
-import java.io.IOException;
+import java.io.*;
+import java.nio.file.Files;
 import java.util.*;
 import java.util.function.BooleanSupplier;
 
@@ -26,8 +27,9 @@ final class Makro {
     /** Dolaşırken görülen her sayfa buraya da gösterilir (eşleşme yazıları için). */
     static java.util.function.Consumer<Sayfa> seen = s -> { };
 
+    static boolean calm; // acelesi olmayan iş (sıradakini hazırlama): sayfa seyrek okunur, telefon yorulmaz
     static Runnable between = () -> { }; // beklerken araya sıkışan kısa iş (sesin başladığını yakala)
-    static void nap(long ms) { between.run(); if (cancelled.getAsBoolean()) throw new Vazgec(); SystemClock.sleep(ms); if (cancelled.getAsBoolean()) throw new Vazgec(); }
+    static void nap(long ms) { between.run(); if (cancelled.getAsBoolean()) throw new Vazgec(); SystemClock.sleep(calm ? Math.max(150, ms) : ms); if (cancelled.getAsBoolean()) throw new Vazgec(); }
     private static long now() { return SystemClock.uptimeMillis(); }
 
     // ---------- sayfa ----------
@@ -136,43 +138,67 @@ final class Makro {
         return r == null ? null : new Sayfa(d, r);
     }
 
+    /** makro'yu tümden kapatıp gizli ekranda aç. Yalnız sayfasını sıfırlamak yetmiyor: çalan plak içeride çizilmeyi sürdürüyor, üstüne yenisi ekleniyor. */
+    static void restart(int d) throws Exception { typed = ""; launchedAt = now(); Motor.sh("am force-stop " + PKG + "; am start --display " + d + " -n " + PKG + "/.MainActivity"); }
+    /** Şarkı çalarken bir plak çizilir. Birden çoksa eskisi içeride kalmış, boşuna pil yiyor. */
+    static boolean piled() throws Exception {
+        File[] all = new File("/proc/" + Motor.sh("pidof " + PKG).split(" ")[0] + "/task").listFiles(); if (all == null) return false; Set<String> plates = new HashSet<>();
+        for (File f : all) try { String n = new String(Files.readAllBytes(new File(f, "comm").toPath())).trim(); if (n.endsWith(".raster") && !n.equals("1.raster")) plates.add(n); } catch (IOException ignored) { } // iş parçacığı bu arada bitmiş
+        return plates.size() > 1;
+    }
     static void launch(int d) throws Exception { launchedAt = now(); Motor.sh("am start --display " + d + " -n " + PKG + "/.MainActivity"); }
     static void click(Oge o, int d) throws Exception { if (!o.n.performAction(AccessibilityNodeInfo.ACTION_CLICK)) Motor.sh("input -d " + d + " tap " + o.raw.centerX() + " " + o.raw.centerY()); }
 
     /** Nerede olursa olsun makro'nun ana sayfasına dön. Kullanıcının ekranında (d = 0) yalnız kendi açtığımız arama sayfası kapatılır. */
     static Sayfa home(int d) throws Exception {
-        long t0 = now(), clicked = 0, odd = 0, empty = 0; Yer last = null; int backs = 0;
+        long t0 = now(), clicked = 0, odd = 0, empty = 0, patience = PATIENCE; Yer last = null; int backs = 0;
         while (now() - t0 < 12_000) {
             Sayfa s = page(d);
             if (s == null) { if (d == 0) return null; if (empty == 0) empty = now(); if (now() - empty > 500 && now() - launchedAt > 4000) launch(d); nap(60); continue; }
-            empty = 0; seen.accept(s); if (s.yer == Yer.ANA) return s;
+            empty = 0; seen.accept(s); if (s.yer == Yer.ANA) { stalls = 0; return s; }
             if (d == 0 && s.yer == Yer.BILINMEYEN && (odd == 0 || now() - odd < 1500)) { if (odd == 0) odd = now(); nap(60); continue; } // sayfa geçişi sürüyor
             if (d == 0 && s.yer != Yer.ARAMA && !s.info()) return null;
             Oge o = s.step();
-            if (o != null) { odd = 0; if (s.yer != last || now() - clicked > 700) { click(o, d); clicked = now(); last = s.yer; } nap(60); }
+            if (o != null) { odd = 0; if (s.yer != last || now() - clicked > patience) { patience = s.yer != last ? PATIENCE : patience * 2; click(o, d); clicked = now(); last = s.yer; } nap(60); }
             else {
                 if (odd == 0) odd = now();
                 if (now() - odd > (now() - launchedAt < 9000 ? 6000 : 1200)) { // açılış ekranında geri basma, makro kapanır
-                    Motor.trace("   tanınmayan sayfa, " + s.all.size() + " öğe"); if (backs++ < 2) Motor.sh("input -d " + d + " keyevent 4"); else { launchedAt = now(); Motor.sh("am start --display " + d + " -f 0x10008000 -n " + PKG + "/.MainActivity"); } odd = 0;
+                    Motor.trace("   tanınmayan sayfa, " + s.all.size() + " öğe"); if (backs++ < 2) Motor.sh("input -d " + d + " keyevent 4"); else restart(d); odd = 0;
                 }
                 nap(80);
             }
         }
-        throw new IOException("makro'nun ana sayfasına dönülemedi");
+        stalled(d); throw new IOException("makro'nun ana sayfasına dönülemedi");
     }
 
     // ---------- arama ----------
     /** Arama sayfasını aç (açıksa olduğu gibi bırak). */
     static Sayfa sheet(int d) throws Exception {
-        long t0 = now(), clicked = 0;
+        long t0 = now(), clicked = 0, patience = PATIENCE;
         while (now() - t0 < 12_000) {
-            Sayfa s = page(d); if (s != null && s.yer == Yer.ARAMA) return s;
-            if (s == null || s.yer != Yer.ANA) { if (clicked > 0 && now() - clicked < 900) { nap(30); continue; } s = home(d); if (s == null) return null; }
-            if (now() - clicked > 900) { click(s.search, d); clicked = now(); typed = ""; }
+            Sayfa s = page(d); if (s != null && s.yer == Yer.ARAMA) { stalls = 0; return s; }
+            if (clicked > 0 && now() - clicked < patience) { nap(30); continue; } // dokunuldu, sayfa açılıyor
+            if (s == null || s.yer != Yer.ANA) { s = home(d); if (s == null) return null; }
+            if (clicked > 0) patience *= 2; // telefon ısınınca sayfa geç açılıyor: üst üste basmak açılanı kapatır
+            click(s.search, d); clicked = now(); typed = "";
             nap(30);
         }
-        throw new IOException("arama sayfası açılmadı");
+        stalled(d); throw new IOException("arama sayfası açılmadı");
     }
+    private static final long PATIENCE = 900; private static int stalls;
+    /** Üst üste ikinci kez takılındıysa makro'yu gizli ekranda yeniden başlat: aynı yerde dakikalarca dönüp durmasın. */
+    private static void stalled(int d) throws Exception {
+        dump(d); if (d == 0 || ++stalls < 2) return; stalls = 0;
+        Motor.log("↻ makro takıldı, yeniden başlatılıyor"); restart(d);
+    }
+    /** Takılınca sayfanın iskeletini günlüğe yaz: yalnız yerler ve makro'nun kendi düğme adları; kişi adı ve mesaj yazılmaz. */
+    static void dump(int d) {
+        Sayfa s = page(d); if (s == null) { Motor.trace("   sayfa okunamadı"); return; } StringBuilder b = new StringBuilder("   takılan sayfa " + s.yer + ", " + s.all.size() + " öğe:");
+        for (Oge o : s.all) if (o.tap && b.length() < 1500) { b.append(' ').append(o.r.left).append(',').append(o.r.top).append(' ').append(o.r.width()).append('x').append(o.r.height()).append(o.image() ? "r" : "");
+            for (String w : o.norm.split(" ")) if (WORDS.contains(w)) b.append(' ').append(w); if (!o.norm.isEmpty()) b.append(" (").append(o.norm.length()).append(')'); b.append(" |"); }
+        Motor.trace(b.toString());
+    }
+    private static final Set<String> WORDS = new HashSet<>(Arrays.asList(("kesfet akis sosyal esles eslesmeler profil iptal kapat dismiss geri don bildirim bildirimler sarkilar dinleyici simdi degil daha sonra tamam premium").split(" ")));
     private static String typed = ""; private static long typedAt, tabAt;
     /**
      * Kutuya yaz. Dolu kutunun üstüne yazılırsa ya da kutu temizlenip yazılırsa makro aramıyor, eski sonuçlar kalıyor;

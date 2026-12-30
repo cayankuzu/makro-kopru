@@ -14,6 +14,9 @@ YouTube Music'te ne dinlersen makromusic'te de arka planda o çalar. Sen müziğ
 - makromusic görünmez bir ekranda çalışır; kullandığın uygulamayı bölmez, telefonun ekranı kapalıyken de sürer.
 - makromusic'in sesi ayrı ayarlanır (sessiz dahil), YT Music'in sesi etkilenmez.
 - Bildirim panelindeki kartta makromusic'te çalan şarkı ve eşleşme durumu görünür.
+- Hızlı ayarlar kutusuyla köprü bildirim panelinden açılıp kapanır.
+- **Yeniden eşitle** düğmesi, makro geride kaldıysa ya da yanlış şarkı çalıyorsa o şarkıyı baştan açar.
+- Telefon yeniden başlayınca köprünün kapandığını bildirimle haber verir.
 
 ## Kurulum
 
@@ -30,7 +33,7 @@ Telefon her yeniden başladığında 2. adım bir kez gerekir: motor, Android'in
 | Küçük (OTA) | 2.1.0 → 2.1.1 | Motor üç saatte bir bakar, arka planda indirir, müzik durunca sormadan kurar. Uygulamadan kapatılabilir. |
 | Büyük | 2.1.3 → 2.2.0 | Bildirim gelir; uygulamadaki düğmeyle kurulur. |
 
-**Güncellemeleri kontrol et** düğmesi ikisini de hemen kurar. İndirilen dosyanın SHA-256 özeti denetlenir, farklı anahtarla imzalanmış bir dosyayı Android kurmaz. Yeni motor çökerse ya da 25 saniyede hazır olmazsa önceki motor geri açılır.
+En alttaki **güncellemeleri kontrol et** yazısı ikisini de hemen kurar. İndirilen dosyanın SHA-256 özeti denetlenir, farklı anahtarla imzalanmış bir dosyayı Android kurmaz. Yeni motor çökerse ya da 25 saniyede hazır olmazsa önceki motor geri açılır.
 
 ## Sınırlar
 
@@ -39,7 +42,14 @@ Telefon her yeniden başladığında 2. adım bir kez gerekir: motor, Android'in
 - makromusic'i sen açtıysan eşitleme yalnızca ana sayfasındayken yapılır ve 6–8 saniye sürer, çünkü şarkı önceden hazırlanamaz; sohbette ya da bir profildeyken bekler, ana sayfaya dönünce sürer.
 - makromusic'in durdur düğmesi şarkıyı kapatıyor. 20 saniyeden uzun duraklamadan sonra şarkı makromusic'te baştan başlar.
 - Android 13'te makromusic arama yaparken açık klavyen kapanabilir; bunu önleyen ekran ayarı Android 14 ile geldi.
-- makromusic sürekli açık kaldığı için pil tüketimi belirgin artar.
+- Pil tüketimi artar, çünkü makromusic şarkıyı gerçekten çalar. Köprünün kendi payı küçüktür (şarkı çalarken bir işlemci çekirdeğinin %1'i kadar).
+
+## Pil
+
+- Gizli ekran şarkı başına bir kez uyanır; eşleşmeyi okur, sıradaki şarkıyı hazırlar, yeniden uyur.
+- Pil %15'e inince ya da telefon çok ısınınca makromusic'te şarkı kapatılır; telefon şarja takılınca ya da soğuyunca kendiliğinden sürer. YT Music etkilenmez.
+- **Ekran kapalıyken dinlen** açılırsa ekran kapalıyken makromusic hiç çalmaz. Kapalı gelir, çünkü o sırada eşleşme de aranmaz.
+- makromusic uzun kullanımda eski şarkı plaklarını içeride açık bırakabiliyor. Köprü bunu görürse müzik durduğunda makromusic'i yeniden başlatır.
 
 ## Gizlilik
 
@@ -52,7 +62,8 @@ Sunucu, hesap, reklam ya da takip yok. İnternet yalnızca GitHub'dan yeni sür�
 - `Makro.java`: makromusic'in ekranını okur ve kullanır (ara, çal, durdur).
 - `Hafiza.java`: hangi şarkının hangi aramayla bulunduğunu, hangisinin makromusic'te olmadığını hatırlar. Yalnızca telefonda durur.
 - `Track.java`: iki uygulamadaki şarkı adlarını eşleştirir.
-- `MainActivity.java`, `Kart.java`: uygulama ekranı ve bildirim kartı.
+- `MainActivity.java`, `Kart.java`, `Kutu.java`: uygulama ekranı, bildirim kartı ve hızlı ayarlar kutusu.
+- `Acilis.java`: telefon yeniden başlayınca haber verir. `Ayar.java`: ayarları okur, yazar.
 - `Guncelle.java`, `Ota.java`: sürüm denetimi, indirme, sessiz kurulum ve geri dönüş.
 - `web/`: tanıtım sitesi.
 

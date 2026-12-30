@@ -1,33 +1,73 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
-<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="18dp">
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" android:scrollbars="none">
+<LinearLayout android:id="@+id/govde" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingStart="20dp" android:paddingEnd="20dp" android:paddingTop="16dp" android:paddingBottom="28dp">
 
-    <LinearLayout style="@style/Kart" android:layout_marginTop="0dp">
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
-            <ImageView android:id="@+id/kapak" android:layout_width="76dp" android:layout_height="76dp" android:layout_marginEnd="16dp" android:src="@drawable/kapak_yer" android:scaleType="centerCrop" android:importantForAccessibility="no" />
-            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
-                <TextView android:id="@+id/durum" style="@style/Yazi.Soluk" android:textColor="@color/vurgu" android:textStyle="bold" />
-                <TextView android:id="@+id/baslik" style="@style/Yazi" android:textSize="20sp" android:textStyle="bold" android:maxLines="2" android:ellipsize="end" />
-                <TextView android:id="@+id/sanatci" style="@style/Yazi.Soluk" android:textSize="15sp" android:maxLines="1" android:ellipsize="end" />
-            </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+        <TextView style="@style/Yazi" android:layout_width="0dp" android:layout_weight="1" android:text="@string/app_name" android:textSize="22sp" android:textStyle="bold" android:accessibilityHeading="true" />
+        <TextView android:id="@+id/durum" style="@style/Yazi" android:layout_width="wrap_content" android:textSize="14sp" android:textStyle="bold" android:paddingStart="14dp" android:paddingEnd="14dp" android:paddingTop="7dp" android:paddingBottom="7dp" android:background="@drawable/hap" android:accessibilityLiveRegion="polite" />
+    </LinearLayout>
+
+    <!-- yeni sürüm: yalnız varken görünür -->
+    <LinearLayout android:id="@+id/yeni" style="@style/Kart" android:visibility="gone">
+        <TextView android:id="@+id/haber" style="@style/Yazi" android:accessibilityLiveRegion="polite" />
+        <Button android:id="@+id/guncelle" style="@style/Dugme.Dolu" android:text="İndir ve kur" />
+    </LinearLayout>
+
+    <!-- çalan şarkı -->
+    <LinearLayout android:id="@+id/calan" style="@style/Kart" android:gravity="center_horizontal" android:paddingTop="24dp">
+        <ImageView android:id="@+id/kapak" android:layout_width="196dp" android:layout_height="196dp" android:src="@drawable/kapak_yer" android:scaleType="centerCrop" android:importantForAccessibility="no" />
+        <TextView android:id="@+id/baslik" style="@style/Yazi" android:layout_marginTop="18dp" android:textSize="22sp" android:textStyle="bold" android:gravity="center" android:maxLines="2" android:ellipsize="end" />
+        <TextView android:id="@+id/sanatci" style="@style/Yazi.Soluk" android:layout_marginTop="2dp" android:textSize="16sp" android:gravity="center" android:maxLines="1" android:ellipsize="end" />
+        <ProgressBar android:id="@+id/cubuk" style="@android:style/Widget.DeviceDefault.ProgressBar.Horizontal" android:layout_width="match_parent" android:layout_height="4dp" android:layout_marginTop="18dp" android:progressDrawable="@drawable/cubuk" android:max="1000" android:importantForAccessibility="no" />
+        <TextView android:id="@+id/aciklama" style="@style/Yazi.Soluk" android:layout_marginTop="14dp" android:textSize="15sp" android:gravity="center" />
+        <Button android:id="@+id/makro" style="@style/Dugme.Dolu" android:text="makro\'yu aç" />
+        <Button android:id="@+id/esitle" style="@style/Dugme" android:layout_marginTop="10dp" android:text="Yeniden eşitle" />
+    </LinearLayout>
+
+    <!-- motor çalışmıyor -->
+    <LinearLayout android:id="@+id/baslat" style="@style/Kart" android:paddingTop="22dp" android:visibility="gone">
+        <TextView style="@style/Yazi" android:text="Köprüyü başlat" android:textSize="22sp" android:textStyle="bold" android:accessibilityHeading="true" />
+        <TextView style="@style/Yazi.Soluk" android:layout_marginTop="4dp" android:textSize="15sp" android:text="Telefon her yeniden başladığında bir kez gerekir, yarım dakika sürer." />
+        <TextView style="@style/Adim" android:layout_marginTop="16dp" android:text="1.  Telefonu kabloyla bilgisayara bağla" />
+        <TextView style="@style/Adim" android:text="2.  Bilgisayarda Baslat.bat dosyasına çift tıkla" />
+        <TextView style="@style/Adim" android:text="3.  “Tamam” yazınca kabloyu çıkar" />
+        <Button android:id="@+id/paylas" style="@style/Dugme" android:text="İndirme bağlantısını bilgisayara gönder" />
+    </LinearLayout>
+
+    <!-- ayarlar -->
+    <LinearLayout style="@style/Kart" android:paddingTop="6dp" android:paddingBottom="6dp">
+        <LinearLayout android:id="@+id/kopru_satir" style="@style/Satir">
+            <LinearLayout style="@style/SatirYazi"><TextView style="@style/Yazi" android:text="Köprü" /><TextView style="@style/Yazi.Soluk" android:text="YT Music\'te çalan şarkı makro\'da da çalar" /></LinearLayout>
+            <Switch android:id="@+id/kopru" style="@style/Anahtar" android:contentDescription="Köprü" />
         </LinearLayout>
-        <TextView android:id="@+id/aciklama" style="@style/Yazi.Soluk" android:layout_marginTop="14dp" android:textSize="15sp" />
-        <Button android:id="@+id/makro" style="@style/Dugme" android:text="makro\'yu aç, eşleşmeleri gör" />
+        <View style="@style/Cizgi" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingTop="12dp" android:paddingBottom="10dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+                <TextView style="@style/Yazi" android:layout_width="0dp" android:layout_weight="1" android:text="makro\'nun sesi" />
+                <TextView android:id="@+id/ses_yazi" style="@style/Yazi" android:layout_width="wrap_content" android:textColor="@color/vurgu" android:textStyle="bold" />
+            </LinearLayout>
+            <TextView android:id="@+id/ses_not" style="@style/Yazi.Soluk" />
+            <SeekBar android:id="@+id/ses" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginStart="-14dp" android:layout_marginEnd="-14dp" android:max="100" android:progressTint="@color/vurgu" android:thumbTint="@color/vurgu" android:progressBackgroundTint="#4A5A66" android:contentDescription="makro\'nun sesi" />
+        </LinearLayout>
+        <View style="@style/Cizgi" />
+        <LinearLayout android:id="@+id/dinlen_satir" style="@style/Satir">
+            <LinearLayout style="@style/SatirYazi"><TextView style="@style/Yazi" android:text="Ekran kapalıyken dinlen" /><TextView style="@style/Yazi.Soluk" android:text="Pili korur. Ekran kapalıyken makro\'da şarkı çalmaz ve eşleşme aranmaz, açınca sürer" /></LinearLayout>
+            <Switch android:id="@+id/dinlen" style="@style/Anahtar" android:contentDescription="Ekran kapalıyken dinlen" />
+        </LinearLayout>
+        <View style="@style/Cizgi" />
+        <LinearLayout android:id="@+id/oto_satir" style="@style/Satir">
+            <LinearLayout style="@style/SatirYazi"><TextView style="@style/Yazi" android:text="Kendini güncelle" /><TextView style="@style/Yazi.Soluk" android:text="Küçük düzeltmeler müzik durunca kurulur" /></LinearLayout>
+            <Switch android:id="@+id/oto" style="@style/Anahtar" android:contentDescription="Kendini güncelle" />
+        </LinearLayout>
+        <View android:id="@+id/kutu_cizgi" style="@style/Cizgi" />
+        <LinearLayout android:id="@+id/kutu" style="@style/Satir">
+            <LinearLayout style="@style/SatirYazi"><TextView style="@style/Yazi" android:text="Hızlı ayarlara ekle" /><TextView style="@style/Yazi.Soluk" android:text="Köprüyü bildirim panelinden aç, kapat" /></LinearLayout>
+            <TextView style="@style/Yazi" android:layout_width="wrap_content" android:text="Ekle" android:textColor="@color/vurgu" android:textStyle="bold" />
+        </LinearLayout>
     </LinearLayout>
 
-    <LinearLayout style="@style/Kart">
-        <Switch android:id="@+id/kopru" style="@style/Anahtar" android:text="Köprü" android:textSize="18sp" />
-        <TextView android:id="@+id/ses_yazi" style="@style/Yazi" android:layout_marginTop="10dp" android:layout_marginBottom="6dp" />
-        <SeekBar android:id="@+id/ses" android:layout_width="match_parent" android:layout_height="40dp" android:max="100" android:progressTint="@color/vurgu" android:thumbTint="@color/vurgu" android:progressBackgroundTint="#3A4954" android:contentDescription="makro sesi" />
-    </LinearLayout>
-
-    <LinearLayout style="@style/Kart">
-        <TextView android:id="@+id/surum" style="@style/Yazi" android:textSize="18sp" />
-        <TextView android:id="@+id/haber" style="@style/Yazi.Soluk" android:layout_marginTop="4dp" android:accessibilityLiveRegion="polite" />
-        <Button android:id="@+id/guncelle" style="@style/Dugme" android:text="Güncellemeleri kontrol et" />
-        <Switch android:id="@+id/oto" style="@style/Anahtar" android:layout_marginTop="8dp" android:text="Küçük güncellemeler otomatik" />
-    </LinearLayout>
-
-    <TextView android:id="@+id/gunluk" style="@style/Yazi.Soluk" android:textSize="12sp" android:padding="18dp" />
+    <TextView android:id="@+id/surum" style="@style/Alt" android:layout_marginTop="14dp" />
+    <TextView android:id="@+id/olaylar" style="@style/Alt" android:text="Son olayları göster" />
+    <TextView android:id="@+id/gunluk" style="@style/Yazi.Soluk" android:textSize="13sp" android:padding="12dp" android:visibility="gone" />
 </LinearLayout>
 </ScrollView>

@@ -22,6 +22,7 @@ final class Hafiza {
         LinkedHashSet<String> q = new LinkedHashSet<>(); String[] v = all.get(t.key); if (v != null && v[0].length() > 1) q.add(v[0]);
         q.addAll(t.queries()); return q;
     }
+    synchronized void forget(Track t) { all.remove(t.key); }
     synchronized void found(Track t, String query) { if (query != null) put(t, query); }
     synchronized void absent(Track t) { String[] v = all.get(t.key); put(t, v != null && v[0].length() == 1 ? "-" : "?"); }
     private void put(Track t, String v) {
