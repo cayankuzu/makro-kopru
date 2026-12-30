@@ -314,7 +314,7 @@ public final class Motor {
         Baslayan b = starting; if (b == null) return; long took = now() - clickedAt; Track t = b.t; int r = b.r; boolean was = b.was; String how = b.how;
         boolean p = Makro.playing(); if (!p || silentSince > clickedAt) b.dip = true;
         if (p && b.dip) {
-            starting = null; errors = 0; int i = was ? 1 : 0; lags[i] = Math.max(700, Math.min(4000, (lags[i] + took) / 2)); songAt = now(); visitAt = songAt + (brisk ? 35_000 : 12_000); prepareAt = 0; hal = rested ? Hal.DURDU : Hal.CALIYOR; try { mute(rested); } catch (Exception e) { trace("ses: " + e); }
+            starting = null; errors = 0; int i = was ? 1 : 0; lags[i] = Math.max(700, Math.min(4000, (lags[i] + took) / 2)); songAt = now(); visitAt = songAt + (brisk ? 35_000 : 7_000); prepareAt = 0; hal = rested ? Hal.DURDU : Hal.CALIYOR; try { mute(rested); } catch (Exception e) { trace("ses: " + e); }
             long off = r > Yt.round ? -Yt.left() : now() - Math.max(Yt.since, Yt.playedAt); // eksi: YT'den önce
             log("✓ " + t + String.format(Locale.ROOT, "  (%.1f sn, %s)", off / 1000f, how)); trace("   dokunuştan sese " + took + " ms, öğrenilen " + lags[i]);
         } else if (took > (!was ? 7000 : b.dip ? 9000 : 3500)) { starting = null; failed = true; trace("   " + took + " ms ses yok" + (was && b.dip ? ", eskisi kesildi" : "")); } // eski ses kesildiyse dokunuş tuttu, yalnız geç yükleniyor
@@ -351,16 +351,17 @@ public final class Motor {
         if (d == 0) { if (ours) { show(); return 0; } return onHomeRead() ? 15_000 : 5000; } // kullanıcının ekranını sık okuma, makro takılır
 
         Track n = Yt.loop ? t : Yt.next; boolean wanted = n != null && !memory.missing(n);
-        // Gizli ekranı uyandırmak pahalı: şarkı başına tek gezinti yeter. Dinlerken 12. saniyede ana sayfadan eşleşme okunur, dönüşte sıradaki hazırlanır.
+        // Gizli ekranı uyandırmak pahalı: şarkı başına tek gezinti yeter. Dinlerken 7. saniyede ana sayfadan eşleşme okunur, dönüşte sıradaki hazırlanır.
         // Şarkılar art arda atlanıyorsa sıradaki hemen hazırlanır, eşleşme sonra okunur.
+        boolean soon = brisk || hal == Hal.YOK || hal == Hal.CALMIYOR || hal == Hal.DURDU || hal == Hal.CALIYOR && visitAt == Long.MAX_VALUE;
         boolean look = hal == Hal.CALIYOR && now() >= visitAt, lone = !wanted || same(ready, n);
         if (look && lone && wanted && left <= 60_000) visitAt = Long.MAX_VALUE; // sıradaki hazır, bitişe az kaldı: hazır kartı bozma
         else if (look) { visitAt = now() + 15_000; visit(t, d); visitAt = Long.MAX_VALUE; if (shown == null) return 0; n = Yt.loop ? t : Yt.next; wanted = n != null && !memory.missing(n); }
-        if (wanted && !same(ready, n) && now() >= prepareAt && (brisk || hal != Hal.CALIYOR || visitAt == Long.MAX_VALUE || left < 30_000)) { prepare(n); return 0; }
+        if (wanted && !same(ready, n) && now() >= prepareAt && (soon || left < 30_000)) { prepare(n); return 0; }
         if (wanted && same(ready, n) && left < lag() + 700) return early(n, d); // geçişe az kaldı
         if (starting != null) return 40;
         long wait = Math.min(20_000, left - lag() - 600); if (hal == Hal.CALIYOR && visitAt != Long.MAX_VALUE) wait = Math.min(wait, visitAt - now());
-        if (wanted && !same(ready, n)) wait = Math.min(wait, Math.max(200, Math.min(brisk || hal != Hal.CALIYOR || visitAt == Long.MAX_VALUE ? prepareAt - now() : visitAt - now(), left > 30_000 ? left - 30_000 : prepareAt - now()))); if (hal != Hal.CALIYOR && song) wait = Math.min(wait, 2000);
+        if (wanted && !same(ready, n)) wait = Math.min(wait, Math.max(200, Math.min(soon ? prepareAt - now() : visitAt - now(), left > 30_000 ? left - 30_000 : prepareAt - now()))); if (hal != Hal.CALIYOR && song) wait = Math.min(wait, 2000);
         return Math.max(60, wait);
     }
     private static boolean onHomeRead() { Makro.Sayfa s = Makro.page(0); if (s == null || s.yer != Makro.Yer.ANA) return false; readMatch(s); return true; }
