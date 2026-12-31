@@ -139,14 +139,16 @@ final class Makro {
     }
 
     /** makro'yu tümden kapatıp gizli ekranda aç. Yalnız sayfasını sıfırlamak yetmiyor: çalan plak içeride çizilmeyi sürdürüyor, üstüne yenisi ekleniyor. */
-    static void restart(int d) throws Exception { typed = ""; launchedAt = now(); Motor.sh("am force-stop " + PKG + "; am start --display " + d + " -n " + PKG + "/.MainActivity"); }
+    static void restart(int d) throws Exception { spare(d); typed = ""; launchedAt = now(); Motor.sh("am force-stop " + PKG + "; am start --display " + d + " -n " + PKG + "/.MainActivity"); }
     /** Şarkı çalarken bir plak çizilir. Birden çoksa eskisi içeride kalmış, boşuna pil yiyor. */
     static boolean piled() throws Exception {
         File[] all = new File("/proc/" + Motor.sh("pidof " + PKG).split(" ")[0] + "/task").listFiles(); if (all == null) return false; Set<String> plates = new HashSet<>();
         for (File f : all) try { String n = new String(Files.readAllBytes(new File(f, "comm").toPath())).trim(); if (n.endsWith(".raster") && !n.equals("1.raster")) plates.add(n); } catch (IOException ignored) { } // iş parçacığı bu arada bitmiş
         return plates.size() > 1;
     }
-    static void launch(int d) throws Exception { launchedAt = now(); Motor.sh("am start --display " + d + " -n " + PKG + "/.MainActivity"); }
+    /** Kullanıcının önündeki makro'yu gizli ekrana çekme. */
+    private static void spare(int d) throws Exception { if (d != 0 && Motor.users()) throw new Vazgec(); }
+    static void launch(int d) throws Exception { spare(d); launchedAt = now(); Motor.sh("am start --display " + d + " -n " + PKG + "/.MainActivity"); }
     static void click(Oge o, int d) throws Exception { if (!o.n.performAction(AccessibilityNodeInfo.ACTION_CLICK)) Motor.sh("input -d " + d + " tap " + o.raw.centerX() + " " + o.raw.centerY()); }
 
     /** Nerede olursa olsun makro'nun ana sayfasına dön. Kullanıcının ekranında (d = 0) yalnız kendi açtığımız arama sayfası kapatılır. */

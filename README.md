@@ -46,7 +46,7 @@ En alttaki **güncellemeleri kontrol et** yazısı ikisini de hemen kurar. İndi
 
 ## Pil
 
-- Gizli ekran şarkı başına bir kez uyanır; eşleşmeyi okur, sıradaki şarkıyı hazırlar, yeniden uyur.
+- Gizli ekran yalnızca şarkı açılırken ve eşleşme okunurken birkaç saniye uyanır, kalan sürede uyur.
 - Pil %15'e inince ya da telefon çok ısınınca makromusic'te şarkı kapatılır; telefon şarja takılınca ya da soğuyunca kendiliğinden sürer. YT Music etkilenmez.
 - **Ekran kapalıyken dinlen** açılırsa ekran kapalıyken makromusic hiç çalmaz. Kapalı gelir, çünkü o sırada eşleşme de aranmaz.
 - makromusic uzun kullanımda eski şarkı plaklarını içeride açık bırakabiliyor. Köprü bunu görürse müzik durduğunda makromusic'i yeniden başlatır.
